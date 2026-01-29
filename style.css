@@ -1,0 +1,217 @@
+/* Global Reset & Font */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Libertinus Sans", sans-serif;
+}
+
+body {
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Main Box with Overlay Background */
+.main_box {
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+              url(photo.jpg) center/cover no-repeat;
+  height: 100vh;
+}
+
+/* Menu Toggle Button */
+.btn_one i {
+  color: white;
+  font-size: 30px;
+  font-weight: 700;
+  position: absolute;
+  left: 16px;
+  line-height: 60px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn_one i:hover {
+  font-size: 40px;
+  color: #00b4d8;
+}
+
+/* Sidebar Menu with Glass Effect */
+.sidebar_menu {
+  position: fixed;
+  left: -300px;
+  height: 100vh;
+  width: 300px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.5);
+  transition: all 0.4s ease;
+}
+
+/* Logo Section */
+.sidebar_menu .logo {
+  position: absolute;
+  width: 100%;
+  line-height: 60px;
+  box-shadow: 0 2px 4px rgba(255, 255, 255, 0.2);
+  height: 60px;
+}
+
+.sidebar_menu .logo a {
+  position: absolute;
+  left: 50px;
+  color: #00b4d8;
+  text-decoration: none;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Close Button */
+.sidebar_menu .btn_two i {
+  color: grey;
+  font-size: 25px;
+  line-height: 60px;
+  position: absolute;
+  left: 275px;
+  opacity: 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.sidebar_menu .btn_two i:hover {
+  font-size: 30px;
+  color: #00b4d8;
+}
+
+/* Menu Items */
+.sidebar_menu .menu {
+  position: absolute;
+  width: 100%;
+  top: 80px;
+}
+
+.sidebar_menu .menu li {
+  margin-top: 10px;
+  padding: 14px 30px;
+  border-radius: 8px;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.sidebar_menu .menu li:hover {
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+  transform: translateX(8px);
+}
+
+.sidebar_menu .menu i,
+.sidebar_menu .menu a {
+  color: white;
+  text-decoration: none;
+  font-size: 20px;
+  transition: all 0.3s ease;
+}
+
+.sidebar_menu .menu i {
+  padding-right: 12px;
+}
+
+.sidebar_menu .menu li:hover i {
+  color: #00b4d8;
+  transform: scale(1.2);
+}
+
+.sidebar_menu .menu li:hover a {
+  color: #00b4d8;
+}
+
+/* Social Icons */
+.sidebar_menu .social_media {
+  position: absolute;
+  left: 25%;
+  bottom: 20px;
+}
+
+.sidebar_menu .social_media a i {
+  color: white;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  padding: 10px;
+  margin: 0 5px;
+  font-size: 22px;
+  opacity: 0.8;
+  transition: all 0.3s ease;
+}
+
+/* Real Brand Colors on Hover */
+.sidebar_menu .social_media a .fa-facebook:hover {
+  background: #1877f2;
+  color: white;
+}
+
+.sidebar_menu .social_media a .fa-twitter:hover {
+  background: #1da1f2;
+  color: white;
+}
+
+.sidebar_menu .social_media a .fa-instagram:hover {
+  background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+  color: white;
+}
+
+.sidebar_menu .social_media a .fa-youtube:hover {
+  background: #ff0000;
+  color: white;
+}
+
+.sidebar_menu .social_media a i:hover {
+  transform: scale(1.2);
+  opacity: 1;
+}
+
+/* Checkbox Control */
+#check {
+  display: none;
+}
+
+#check:checked ~ .sidebar_menu {
+  left: 0;
+}
+
+#check:checked ~ .btn_one i {
+  opacity: 0;
+}
+
+#check:checked ~ .sidebar_menu .btn_two i {
+  opacity: 1;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .sidebar_menu {
+    width: 220px;
+  }
+
+  .sidebar_menu .logo a {
+    font-size: 20px;
+  }
+
+  .sidebar_menu .menu li a {
+    font-size: 16px;
+  }
+
+  .btn_one i {
+    font-size: 26px;
+  }
+
+  .sidebar_menu .social_media a i {
+    font-size: 18px;
+    padding: 8px;
+  }
+}
